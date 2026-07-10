@@ -2,212 +2,122 @@
 
 # 💸 SpendSpark
 
-### Smart Expense & Subscription Tracker Desktop App  
+### Smart Expense & Subscription Tracker Desktop App
 **Track. Analyze. Save Smarter.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Electron](https://img.shields.io/badge/Electron-Desktop_App-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-Styling-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
 
-# 📌 About
+## 📌 About
+**SpendSpark** is a modern, high-performance desktop application built to simplify personal finance. Whether you are a student budgeting your monthly allowance or an individual tracking complex subscriptions, SpendSpark provides the visual insights you need to take control of your wallet.
 
-**SpendSpark** is a modern desktop expense and subscription tracking application designed to help students and individuals manage their finances more effectively.
+<!--## 🖼️ Preview
+*(Add a screenshot or a short GIF here to show off the UI!)*
 
-The application allows users to:
+--- -->
 
-- Track daily expenses
-- Manage recurring subscriptions
-- Analyze spending habits
-- View financial insights
-- Monitor monthly expenses visually
-
-SpendSpark is built using **Next.js + Electron**, allowing it to run as a real Windows desktop application.
+## ✨ Key Features
+- **📊 Unified Tracking:** Effortlessly log daily expenses and recurring subscriptions in one dashboard.
+- **📈 Insightful Analytics:** Visualize your spending patterns with interactive charts powered by Recharts.
+- **🖥️ Native Experience:** Built with Electron for a seamless Windows desktop experience.
+- **🚀 High Performance:** Powered by the speed of Next.js 15 and React 19.
+- **🌙 Modern Interface:** A sleek, dark-mode focused UI built with Tailwind CSS and shadcn/ui.
 
 ---
 
-# ✨ Features
-
-| Feature | Description |
+## 🛠 Tech Stack
+| Category | Technology |
 |---|---|
-| 📊 Expense Tracking | Add and manage daily expenses |
-| 🔁 Subscription Tracking | Monitor monthly and yearly subscriptions |
-| 📈 Analytics Dashboard | Interactive spending charts and reports |
-| 🌙 Modern UI | Dark-mode responsive interface |
-| 🖥 Desktop Application | Runs as Windows EXE application |
-| ⚡ Fast Performance | Powered by Next.js + React |
-| 🔥 Firebase Integration | Cloud-based backend support |
-| 📱 Responsive Layout | Optimized UI design |
+| **Core** | Next.js 15, React 19, TypeScript |
+| **Desktop** | Electron |
+| **Styling** | Tailwind CSS, shadcn/ui |
+| **Backend** | Firebase (Cloud Firestore/Auth) |
+| **Visualization**| Recharts |
 
 ---
 
-# 🛠 Tech Stack
+## 🚀 Getting Started
 
-| Technology | Purpose |
-|---|---|
-| Next.js 15 | Frontend framework |
-| React 19 | UI library |
-| Electron | Desktop application wrapper |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling |
-| shadcn/ui | UI components |
-| Firebase | Backend/database |
-| Recharts | Charts & analytics |
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or later)
+- [Git](https://git-scm.com/)
 
----
-
-# 📁 Project Structure
-
+### Installation
 ```bash
-SpendSpark/
-├── electron/              # Electron desktop configuration
-├── src/
-│   ├── app/               # Next.js app router
-│   ├── components/        # Reusable UI components
-│   ├── hooks/             # Custom React hooks
-│   ├── lib/               # Utility/helper functions
-│   └── ai/                # AI-related modules
-├── public/
-├── package.json
-├── tailwind.config.ts
-├── next.config.ts
-└── README.md
-```
+# Clone the repository
+git clone [https://github.com/om-3/SpendSpark.git](https://github.com/om-3/SpendSpark.git)
 
----
-
-# ⚙️ Installation
-
-## Prerequisites
-
-Install the following tools:
-
-- Node.js (v18 or later)
-- Git
-- VS Code (recommended)
-
----
-
-# 🚀 Run Locally
-
-```bash
-# Clone repository
-git clone https://github.com/om-3/SpendSpark.git
-
-# Open project folder
-cd SpendSpark-main
+# Navigate to the project folder
+cd SpendSpark
 
 # Install dependencies
 npm install
-
-# Start development server
-npm run dev
 ```
 
----
-
-# 🖥 Run as Desktop App
-
-Electron integration allows SpendSpark to run as a real desktop application.
-
-## Start Electron App
-
+### Running the App
+To start the development environment (Next.js + Electron):
 ```bash
 npm run dev
 ```
 
-This launches:
-
-- Next.js development server
-- Electron desktop window
-
----
-
-# 📦 Build Windows EXE
-
-Generate installable Windows application:
-
+### Building for Production
+To generate an installable Windows `.exe` file:
 ```bash
 npm run dist
 ```
+*Your setup file will be generated in the `dist/` folder.*
 
-After successful build:
+---
 
+## 📂 Project Structure
 ```bash
-dist/
- └── SpendSpark Setup 0.1.0.exe
+SpendSpark/
+├── electron/      # Electron main process & IPC handlers
+├── src/
+│   ├── app/       # Next.js App Router (Frontend)
+│   ├── components/# Reusable UI components
+│   ├── hooks/     # Custom React hooks for business logic
+│   ├── lib/       # Firebase & utility helpers
+│   └── ai/        # AI-driven financial modules
+├── public/        # Static assets
+└── package.json
 ```
 
 ---
 
-# 🎨 UI Features
-
-- Smooth dashboard layout
-- Modern sidebar navigation
-- Responsive cards
-- Interactive charts
-- Dark mode support
-- Clean fintech-inspired design
+## 🤝 Contributing
+Contributions are welcome! If you have a feature request or find a bug, please:
+1. Fork the repo.
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes.
+4. Push to the branch and open a Pull Request.
 
 ---
 
-# 🚀 Roadmap
-
-- [ ] Offline local database support
-- [ ] SQLite integration
-- [ ] Budget planning system
-- [ ] AI financial suggestions
-- [ ] Export reports as PDF
-- [ ] Mobile version
-- [ ] Cloud sync
-- [ ] Multi-user authentication
-- [ ] Portable EXE build
-- [ ] Custom desktop app icon
-
----
-
-# ⚠️ Known Limitations
-
-Currently, the Electron app runs using a local Next.js server during development.
-
-Future updates will include:
-
-- Fully standalone offline mode
-- Optimized production Electron build
-- Local file loading support
+## ⚠️ Known Limitations
+- Currently, the app relies on a live internet connection for Firebase synchronization. 
+- Local-first offline support and SQLite integration are currently in active development.
 
 ---
 
 ## 👨‍💻 Author
-
 **OM YERPUDE**
-
-[![GitHub](https://img.shields.io/badge/GitHub-om--3-181717?style=for-the-badge&logo=github)](https://github.com/om-3)
-[![Instagram](https://img.shields.io/badge/Instagram-@_om__3.y-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/_om_3.y?igsh=MTA1aWYyYzRpczJueA==)
----
-
-# ⭐ Support
-
-If you like this project:
-
-⭐ Star the repository  
-🍴 Fork the project  
-🛠 Contribute improvements
+[GitHub](https://github.com/om-3) | [Instagram](https://www.instagram.com/_om_3.y/)
 
 ---
+
+## ⭐ Support
+If you find this project useful, please consider starring the repository! It helps others find the tool and encourages further development.
 
 <div align="center">
 
-Made with ☕, React, Electron, and late-night debugging sessions.
-
+*Made with ☕, React, Electron, and late-night debugging.*
 </div>
-
-
-
-
+```

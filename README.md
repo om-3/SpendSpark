@@ -1,123 +1,115 @@
-<div align="center">
+# SpendSpark
 
-# 💸 SpendSpark
+**A desktop-oriented expense and subscription tracking prototype with visual spending insights.**
 
-### Smart Expense & Subscription Tracker Desktop App
-**Track. Analyze. Save Smarter.**
+SpendSpark combines a Next.js frontend with an Electron desktop window. It demonstrates a personal finance dashboard, expense and subscription views, reports, and a Gemini-powered insight generator.
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Electron](https://img.shields.io/badge/Electron-Desktop_App-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5.9-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Electron](https://img.shields.io/badge/Electron-42-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-</div>
+## Features in the current repository
 
----
+| Area | What it demonstrates |
+| --- | --- |
+| Dashboard | Spending totals, recent transactions, subscription counts and upcoming renewal indicators |
+| Expenses | Transaction table, categories, and add/edit/delete interface controls |
+| Subscriptions | Recurring cost, billing cycle and next-renewal cards |
+| Reports | Category breakdowns and spending trend charts using Recharts |
+| AI insights | Genkit flow using Gemini 2.5 Flash to summarize sample spending and subscription data |
+| Desktop | Electron window and Windows NSIS packaging configuration |
 
-## 📌 About
-**SpendSpark** is a modern, high-performance desktop application built to simplify personal finance. Whether you are a student budgeting your monthly allowance or an individual tracking complex subscriptions, SpendSpark provides the visual insights you need to take control of your wallet.
+**Project status:** prototype. The dashboard, subscription and report views use seeded example data. Expense management controls and persistent data storage are not yet fully wired. Firebase is listed as a dependency, but the inspected code does not implement Firebase authentication or synchronization.
 
-<!--## 🖼️ Preview
-*(Add a screenshot or a short GIF here to show off the UI!)*
+## Architecture
 
---- -->
+~~~mermaid
+flowchart LR
+  E[Electron window] --> N[Next.js application]
+  N --> D[Dashboard and reports]
+  N --> S[Sample expense and subscription data]
+  N --> A[Genkit server flow]
+  A --> G[Google Gemini API]
+~~~
 
-## ✨ Key Features
-- **📊 Unified Tracking:** Effortlessly log daily expenses and recurring subscriptions in one dashboard.
-- **📈 Insightful Analytics:** Visualize your spending patterns with interactive charts powered by Recharts.
-- **🖥️ Native Experience:** Built with Electron for a seamless Windows desktop experience.
-- **🚀 High Performance:** Powered by the speed of Next.js 15 and React 19.
-- **🌙 Modern Interface:** A sleek, dark-mode focused UI built with Tailwind CSS and shadcn/ui.
+## Technology stack
 
----
+- Next.js 15.5.9, React 19 and TypeScript
+- Electron, electron-builder and NSIS packaging
+- Tailwind CSS, Radix UI / shadcn-style components, Lucide
+- Recharts for visualizations
+- Genkit and Google GenAI for the optional insight flow
 
-## 🛠 Tech Stack
-| Category | Technology |
-|---|---|
-| **Core** | Next.js 15, React 19, TypeScript |
-| **Desktop** | Electron |
-| **Styling** | Tailwind CSS, shadcn/ui |
-| **Backend** | Firebase (Cloud Firestore/Auth) |
-| **Visualization**| Recharts |
+## Getting started
 
----
+Use a current Node.js LTS (Node 22 or 24 recommended), npm and Git. For the intended Windows installer, use an appropriate Windows build environment.
 
-## 🚀 Getting Started
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or later)
-- [Git](https://git-scm.com/)
-
-### Installation
-```bash
-# Clone the repository
-git clone [https://github.com/om-3/SpendSpark.git](https://github.com/om-3/SpendSpark.git)
-
-# Navigate to the project folder
+~~~bash
+git clone https://github.com/om-3/SpendSpark.git
 cd SpendSpark
-
-# Install dependencies
 npm install
-```
+~~~
 
-### Running the App
-To start the development environment (Next.js + Electron):
-```bash
+Create a local `.env.local` in the repository root for the AI flow:
+
+~~~dotenv
+GOOGLE_GENAI_API_KEY=your_key_here
+~~~
+
+Obtain a key from [Google AI Studio](https://aistudio.google.com/). Keep it out of version control. The server flow reads `GOOGLE_GENAI_API_KEY`; the onboarding form stores `GEMINI_API_KEY` in browser local storage and does not automatically supply the server environment variable. Configure the server variable separately.
+
+Run the application:
+
+~~~bash
 npm run dev
-```
+~~~
 
-### Building for Production
-To generate an installable Windows `.exe` file:
-```bash
+This starts Next.js on port 3000, waits for it to become available, and launches Electron. For browser-only development:
+
+~~~bash
+npm run next-dev
+~~~
+
+Open http://localhost:3000.
+
+## Build and packaging
+
+~~~bash
+npm run build
 npm run dist
-```
-*Your setup file will be generated in the `dist/` folder.*
+~~~
 
----
+`npm run dist` runs the Next.js build and electron-builder; artifacts are configured to go into `dist/` with a Windows NSIS installer target. The current packaged Electron entry point expects `out/index.html`, while Next.js is configured for standalone output and the builder includes `.next/`. Align these paths and verify packaged startup before distributing an installer.
 
-## 📂 Project Structure
-```bash
-SpendSpark/
-├── electron/      # Electron main process & IPC handlers
-├── src/
-│   ├── app/       # Next.js App Router (Frontend)
-│   ├── components/# Reusable UI components
-│   ├── hooks/     # Custom React hooks for business logic
-│   ├── lib/       # Firebase & utility helpers
-│   └── ai/        # AI-driven financial modules
-├── public/        # Static assets
-└── package.json
-```
+## Project structure
 
----
+~~~text
+electron/main.js                        Electron main process
+src/app/page.tsx                        Onboarding
+src/app/(dashboard)/dashboard/          Overview and renewals
+src/app/(dashboard)/expenses/           Expense interface
+src/app/(dashboard)/subscriptions/      Subscription interface
+src/app/(dashboard)/reports/            Spending charts
+src/components/ai-insights-panel.tsx    AI insight interface
+src/ai/                                 Genkit configuration and flows
+package.json                            Development and packaging scripts
+next.config.ts                          Next.js configuration
+~~~
 
-## 🤝 Contributing
-Contributions are welcome! If you have a feature request or find a bug, please:
-1. Fork the repo.
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your changes.
-4. Push to the branch and open a Pull Request.
+## Roadmap
 
----
+- Wire up expense and subscription CRUD, validation and durable storage.
+- Calculate renewal alerts from actual billing dates.
+- Connect reports and AI insights to user-approved data instead of samples.
+- Move API key management to a safer server/desktop configuration.
+- Fix production packaging and verify installer launches.
+- Add automated tests and backup/export functionality.
 
-## ⚠️ Known Limitations
-- Currently, the app relies on a live internet connection for Firebase synchronization. 
-- Local-first offline support and SQLite integration are currently in active development.
+The prototype does not connect to bank accounts; generated insights are illustrative.
 
----
+## License
 
-## 👨‍💻 Author
-**OM YERPUDE**
-[GitHub](https://github.com/om-3) | [Instagram](https://www.instagram.com/_om_3.y/)
+No repository-wide license file is currently present. Contact the maintainer about reuse or contributions.
 
----
-
-## ⭐ Support
-If you find this project useful, please consider starring the repository! It helps others find the tool and encourages further development.
-
-<div align="center">
-
-*Made with ☕, React, Electron, and late-night debugging.*
-</div>
-```
+**Om Yerpude** · [GitHub](https://github.com/om-3) · [LinkedIn](https://www.linkedin.com/in/om-yerpude-dev)
